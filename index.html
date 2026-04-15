@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collector Email List Setup · Serena Creando</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracotta: #C4704A;
+    --sand: #EDE0D0;
+    --dark: #1C1712;
+    --warm-gray: #8C7B6E;
+    --cream: #FAF6F0;
+    --deep-brown: #4A3830;
+    --light-ter: #D4896A;
+    --accent: #A85C38;
+    --linen: #F3EBE0;
+    --border: #E0D0C0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep-brown);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.3;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--linen);
+    display: grid;
+    grid-template-columns: 8px 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -120px;
+    right: -120px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,112,74,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-stripe { background: var(--terracotta); }
+
+  .hero-content {
+    padding: 80px 80px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 6vw, 80px);
+    font-weight: 300;
+    color: var(--deep-brown);
+    line-height: 1.05;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-title em { font-style: italic; color: var(--terracotta); }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: var(--warm-gray);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  /* SEQUENCE BANNER */
+  .sequence-banner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+    flex-wrap: wrap;
+  }
+
+  .seq-item {
+    padding: 12px 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: rgba(196,112,74,0.08);
+    color: var(--warm-gray);
+    white-space: nowrap;
+    border: 1px solid var(--border);
+  }
+
+  .seq-item.highlight {
+    background: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+  }
+
+  .seq-arrow {
+    color: var(--terracotta);
+    padding: 0 4px;
+    opacity: 0.6;
+    font-size: 14px;
+  }
+
+  /* TOOLS */
+  .tools-strip {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--terracotta);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .tool-item {
+    padding: 20px 28px;
+    border-right: 1px solid var(--border);
+  }
+
+  .tool-item:last-child { border-right: none; }
+
+  .tool-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--terracotta);
+    margin-bottom: 4px;
+  }
+
+  .tool-desc { font-size: 12px; color: var(--warm-gray); line-height: 1.5; }
+
+  /* MAIN */
+  .container { max-width: 900px; margin: 0 auto; padding: 80px 40px; }
+
+  /* STEPS */
+  .step-block {
+    margin-bottom: 64px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.6s ease;
+  }
+
+  .step-block.visible { opacity: 1; transform: translateY(0); }
+
+  .step-header {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    margin-bottom: 28px;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: var(--terracotta);
+    opacity: 0.2;
+    line-height: 0.85;
+  }
+
+  .step-title-wrap { padding-top: 8px; }
+
+  .step-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--deep-brown);
+    line-height: 1.2;
+  }
+
+  /* SUBSTEPS */
+  .substep-list { border-left: 2px solid var(--border); padding-left: 28px; }
+
+  .substep {
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .substep::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 8px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--terracotta);
+    background: var(--cream);
+    transition: all 0.2s ease;
+  }
+
+  .substep.done::before {
+    background: var(--terracotta);
+  }
+
+  .substep-action {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: color 0.2s;
+    user-select: none;
+    font-weight: 400;
+    color: var(--deep-brown);
+  }
+
+  .substep.done .substep-action {
+    color: var(--warm-gray);
+    text-decoration: line-through;
+  }
+
+  .substep-action:hover { color: var(--terracotta); }
+
+  .substep-note {
+    font-size: 12px;
+    color: var(--warm-gray);
+    line-height: 1.6;
+    font-style: italic;
+    padding-left: 16px;
+    border-left: 2px solid var(--sand);
+  }
+
+  /* EXAMPLE BOXES */
+  .example-box {
+    background: var(--sand);
+    border-left: 3px solid var(--terracotta);
+    padding: 28px 32px;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .example-box::before {
+    content: 'example';
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    opacity: 0.5;
+  }
+
+  .example-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--deep-brown);
+    line-height: 1.7;
+  }
+
+  .example-box strong {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--terracotta), transparent);
+    margin: 48px 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .divider.visible { opacity: 1; }
+
+  /* TIPS BOX */
+  .tips-box {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--border);
+    padding: 32px;
+    margin: 24px 0;
+  }
+
+  .tips-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--deep-brown);
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  .tips-box ul { list-style: none; }
+
+  .tips-box li {
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 20px;
+    position: relative;
+    color: var(--deep-brown);
+  }
+
+  .tips-box li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--terracotta);
+  }
+
+  .tips-box li:last-child { border-bottom: none; }
+
+  /* PROGRESS */
+  .progress-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: rgba(196,112,74,0.15);
+    z-index: 500;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--terracotta);
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  /* STEP NAV */
+  .step-nav {
+    position: fixed;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 200;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 2px solid var(--terracotta);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    opacity: 0.3;
+  }
+
+  .nav-dot.active { background: var(--terracotta); opacity: 1; transform: scale(1.3); }
+
+  /* FOOTER */
+  .page-footer {
+    background: var(--linen);
+    border-top: 1px solid var(--border);
+    padding: 48px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .page-footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .page-footer span { font-size: 12px; letter-spacing: 2px; color: var(--warm-gray); text-transform: uppercase; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .hero-content { padding: 60px 32px; }
+    .step-nav { display: none; }
+    .tools-strip { grid-template-columns: 1fr; }
+    .container { padding: 48px 24px; }
+    .step-header { grid-template-columns: 44px 1fr; }
+    .step-num { font-size: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- SIDE NAV -->
+<div class="step-nav" id="stepNav"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <div class="hero-label">Serena Creando · by Daniela Romero · Bonus</div>
+    <h1 class="hero-title">Your Collector<br><em>Email List</em><br>Setup Guide</h1>
+    <p class="hero-sub">Step by step: Squarespace + Beacons — your landing page, collector waitlist, and email list. Do this after your content is already working.</p>
+    <div class="sequence-banner">
+      <div class="seq-item">90-day roadmap</div>
+      <div class="seq-arrow">→</div>
+      <div class="seq-item">consistent content</div>
+      <div class="seq-arrow">→</div>
+      <div class="seq-item">growing reach</div>
+      <div class="seq-arrow">→</div>
+      <div class="seq-item highlight">this guide</div>
+    </div>
+    <div class="tools-strip">
+      <div class="tool-item">
+        <div class="tool-name">Squarespace</div>
+        <div class="tool-desc">Website + landing page + email marketing. All in one place. No integrations needed.</div>
+      </div>
+      <div class="tool-item">
+        <div class="tool-name">Beacons</div>
+        <div class="tool-desc">Your link in bio. Points collectors directly to your Squarespace page with one tap.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="mainContent">
+
+  <!-- BEFORE WE BEGIN -->
+  <div class="step-block" data-step="0" style="margin-bottom:80px;">
+    <div class="step-header" style="margin-bottom:20px;">
+      <div class="step-num" style="font-size:48px; opacity:0.15;">✦</div>
+      <div class="step-title-wrap">
+        <div class="step-label">Before We Begin</div>
+        <h3 class="step-title">Why This Matters — and Why Timing Is Everything</h3>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.9; margin-bottom:16px; color:var(--warm-gray)">Social media platforms are borrowed land. The algorithm changes, accounts get restricted, platforms lose relevance. Everything you build on Instagram is rented. Your email list is owned. Nobody can take it from you, no algorithm decides whether your subscribers see your message, and when you have a new collection ready to drop — you can reach the people who already said yes to you, directly in their inbox.</p>
+    <p style="font-size:14px; line-height:1.9; margin-bottom:16px; color:var(--warm-gray)">For an artist selling original work, the email list is not a newsletter tool. It is a collector relationship system. The people on your list have actively chosen to stay close to your work. They are warmer than any follower. They are closer to buying than anyone scrolling past your reel.</p>
+    <p style="font-size:14px; line-height:1.9; margin-bottom:24px; color:var(--warm-gray)">But it only works if you have something to bring people to. This is why timing matters so much. An email list launched before you have:</p>
+    <div class="substep-list" style="margin-bottom:24px;">
+      <div class="substep" style="pointer-events:none;">
+        <div class="substep-action">Consistent, quality content posting regularly</div>
+      </div>
+      <div class="substep" style="pointer-events:none;">
+        <div class="substep-action">A growing reach — new people discovering your work</div>
+      </div>
+      <div class="substep" style="pointer-events:none;">
+        <div class="substep-action">Real work to showcase — pieces with stories and meaning</div>
+      </div>
+      <div class="substep" style="pointer-events:none;">
+        <div class="substep-action">An audience that already feels connected to you</div>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.9; margin-bottom:24px; color:var(--warm-gray)">...is a list that will not grow, because there is no traffic to feed it. Do the content work first. Then come here.</p>
+    <div class="tips-box">
+      <h4>What you are building</h4>
+      <ul>
+        <li>A simple, beautiful Squarespace page that showcases your featured work — your best current pieces with the stories behind them</li>
+        <li>An invitation for collectors to join your waitlist for upcoming collection drops</li>
+        <li>A way for your most interested followers to get early access — before anyone else</li>
+        <li>A direct connection to Squarespace Email Campaigns so you can reach your list anytime</li>
+      </ul>
+      <p style="font-size:13px; color:var(--warm-gray); margin-top:16px; font-style:italic;">No lead magnets. No free guides to create. Just your work, your world, and a door for the right people to walk through.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 1 -->
+  <div class="step-block" data-step="1">
+    <div class="step-header">
+      <div class="step-num">01</div>
+      <div class="step-title-wrap">
+        <div class="step-label">Step 01</div>
+        <h3 class="step-title">Set Up Your Squarespace Account</h3>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; margin-bottom:24px; color:var(--warm-gray)">Squarespace is the recommended all-in-one platform for this setup. It handles your website, your landing page, and your email marketing in one place — no third-party integrations needed, no API connections to break.</p>
+    <div class="substep-list">
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Go to squarespace.com → click 'Get Started' → choose the Personal or Basic Commerce plan</div>
+        <div class="substep-note">Both plans include email campaigns.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Select a template — choose something clean, image-forward, and minimal</div>
+        <div class="substep-note">For artists, the 'Paloma', 'Hester', or 'Flatiron' templates work beautifully. Dark or neutral backgrounds make ceramics photography pop.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Enter your site name — use your artist name or studio name, not a generic title</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Skip the onboarding wizard for now — you will build the pages manually for more control</div>
+      </div>
+    </div>
+    <div class="tips-box">
+      <h4>What you are paying for</h4>
+      <ul>
+        <li>Squarespace plans start at around $16/month (billed annually)</li>
+        <li>The Personal plan includes unlimited pages and Email Campaigns up to 500 subscribers</li>
+        <li>As your list grows past 500, you move to the Email Campaigns add-on — but that is a good problem to have later</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 2 -->
+  <div class="step-block" data-step="2">
+    <div class="step-header">
+      <div class="step-num">02</div>
+      <div class="step-title-wrap">
+        <div class="step-label">Step 02</div>
+        <h3 class="step-title">Build Your Landing Page</h3>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; margin-bottom:24px; color:var(--warm-gray)">Your landing page is the one place that does everything: it shows your work, tells your story, and invites collectors to stay connected. Think of it as your digital studio — warm, personal, and unmistakably you. This is not a portfolio website with 50 pages. It is one focused page designed to do one thing: make someone feel something and give them a way to say 'I want more of this.'</p>
+    <div class="substep-list">
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Section 1 — Hero: A full-width image of your most striking current piece. Your name in clean type. One line that describes your practice — not your technique, your world.</div>
+        <div class="substep-note">Example: "Hand-built ceramics made in Medellín. Each piece carries a story." No clutter. No navigation links fighting for attention. Just the image and the feeling.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Section 2 — Featured Work: Show 3–6 of your best current pieces in a grid. Each piece gets an image, a title, and 1–2 sentences of meaning — not dimensions and glaze details, but what this piece is about.</div>
+        <div class="substep-note">This is where the collector falls in love. Give them the story, not the spec sheet.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Section 3 — About You: A short, honest paragraph about who you are and what drives your practice. 3–5 sentences maximum. A photo of you in your studio.</div>
+        <div class="substep-note">Collectors buy from people. This section is where they decide whether they trust you.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Section 4 — The Waitlist Form: A simple email signup form with a clear, specific invitation</div>
+        <div class="substep-note">See Step 3 for exactly how to write this.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Section 5 — Footer: Your Instagram handle, your email address, and a link back to the top of the page</div>
+        <div class="substep-note">Check my website structure for a better idea: www.danielaromeroartist.com</div>
+      </div>
+    </div>
+    <div class="example-box">
+      <p>Design principles: use your brand colors — terracotta, sand, cream, deep brown — consistently throughout. Let the photography do the heavy lifting — invest time in beautiful shots before this page goes live. Keep text minimal — every word should earn its place. Make it mobile-perfect — most collectors will land here from your Instagram bio on their phone.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 3 -->
+  <div class="step-block" data-step="3">
+    <div class="step-header">
+      <div class="step-num">03</div>
+      <div class="step-title-wrap">
+        <div class="step-label">Step 03</div>
+        <h3 class="step-title">Set Up Your Collector Waitlist</h3>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; margin-bottom:24px; color:var(--warm-gray)">The waitlist is the heart of this entire setup. It is what transforms a casual visitor into someone who is actively invested in your next move. The invitation matters enormously — it needs to feel exclusive and personal, not like a generic newsletter signup.</p>
+    <div class="substep-list">
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">In your Squarespace dashboard → Marketing → Email Campaigns → Mailing Lists → create a new mailing list</div>
+        <div class="substep-note">Name it something specific — 'Collector Waitlist' or 'Early Access List', not just 'Newsletter'.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Go back to your landing page → add a Form Block to Section 4</div>
+        <div class="substep-note">Squarespace → Edit Page → Add Block → Form.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">In the form settings → connect it to the Mailing List you just created under Marketing → Email Campaigns</div>
+        <div class="substep-note">This is the integration that makes everything work — every signup goes directly to your list.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Set the form to collect: First Name + Email Address only. Nothing else.</div>
+        <div class="substep-note">The shorter the form, the more signups you get. You do not need their phone number or their address yet.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Write a confirmation message that appears after someone signs up — something warm and specific</div>
+        <div class="substep-note">Example: "You are in. When the next collection is ready, you will be the first to know."</div>
+      </div>
+    </div>
+    <div class="example-box">
+      <p>The text above your form — make it feel exclusive:<br><br>
+      <strong>"Each collection is small, intentional, and released to a limited group first. If you want early access to new pieces before they are available anywhere else — leave your email below. No newsletters. Just a message when something new is ready."</strong><br><br>
+      Then: [First Name] [Email] → [Join the Waitlist]</p>
+    </div>
+    <div class="tips-box">
+      <h4>The key phrases that make this feel like a privilege</h4>
+      <ul>
+        <li>'limited group' — scarcity without desperation</li>
+        <li>'early access' and 'before anyone else' — privilege, not subscription</li>
+        <li>'no newsletters' — the most reassuring thing you can say</li>
+        <li>'just a message when something new is ready' — honest and specific</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 4 -->
+  <div class="step-block" data-step="4">
+    <div class="step-header">
+      <div class="step-num">04</div>
+      <div class="step-title-wrap">
+        <div class="step-label">Step 04</div>
+        <h3 class="step-title">Connect Your Beacons Link in Bio</h3>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; margin-bottom:24px; color:var(--warm-gray)">Beacons is your link in bio tool on Instagram. It is the bridge between someone seeing your content and arriving at your Squarespace page. Getting this connection right is what turns a casual viewer into a collector visit.</p>
+    <div class="substep-list">
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Log in to your Beacons account (beacons.ai) → go to your link page editor</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Add a new link block — title it something specific, not 'My Website', but something that creates desire</div>
+        <div class="substep-note">Examples: 'See current work + join the waitlist' / 'New collection dropping soon — get early access' / 'My studio, my work, my world →'</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Paste your Squarespace landing page URL as the destination link</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Place this link at the very top of your Beacons page — it should be the first thing someone sees</div>
+        <div class="substep-note">Most people only click the first link. Make it the most important one.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Update your Instagram bio to direct people there explicitly</div>
+        <div class="substep-note">Example bio ending: '↓ New collection dropping soon' or '↓ Early access waitlist open'</div>
+      </div>
+    </div>
+    <div class="tips-box">
+      <h4>What your Instagram bio should do</h4>
+      <ul>
+        <li>Line 1: Who you are — 'Multidisciplinary Artist'</li>
+        <li>Line 2: Your point of view in one line — 'Each piece carries a story'</li>
+        <li>Line 3: The invitation — '↓ New collection · early access below'</li>
+      </ul>
+      <p style="font-size:13px; color:var(--warm-gray); margin-top:16px; font-style:italic;">Update Line 3 whenever you have a collection coming — make it time-sensitive and specific. 'New collection dropping in March' converts better than a generic bio that never changes.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 5 -->
+  <div class="step-block" data-step="5">
+    <div class="step-header">
+      <div class="step-num">05</div>
+      <div class="step-title-wrap">
+        <div class="step-label">Step 05</div>
+        <h3 class="step-title">Set Up Squarespace Email Campaigns</h3>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; margin-bottom:24px; color:var(--warm-gray)">Now that your list is collecting subscribers, you need a way to reach them. Squarespace Email Campaigns is built directly into your account — no third-party tools, no integration headaches, no extra cost up to 500 subscribers.</p>
+    <div class="substep-list">
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">In your Squarespace dashboard → Marketing → Email Campaigns</div>
+        <div class="substep-note">If you are on the Personal plan, Email Campaigns is included. Click 'Get Started' if you have not activated it yet.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Set up your sender details: your name (Daniela Romero or Serena Creando), your reply-to email address, and your physical address</div>
+        <div class="substep-note">A physical address is legally required for email marketing in most countries. You can use a PO Box or your studio address.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Design your email template — in Squarespace Email Campaigns → Templates, choose a clean, minimal layout</div>
+        <div class="substep-note">Use your brand colors. Add your logo or name at the top. Keep it simple — your emails should feel like a letter, not a brand campaign.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Write and schedule your first campaign → Campaigns → Create Campaign → select your Collector Waitlist mailing list</div>
+        <div class="substep-note">Your first email does not need to be perfect. It just needs to be real. See Step 6 for exactly what to write.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Before sending to your whole list, use the 'Send Test Email' feature to send it to yourself first</div>
+        <div class="substep-note">Check it on your phone. This is how most of your collectors will read it.</div>
+      </div>
+    </div>
+    <div class="tips-box">
+      <h4>When and how often to email your list</h4>
+      <ul>
+        <li>When a new collection or series is in progress — a brief update on what is coming</li>
+        <li>When you are ready to drop — 'the collection is ready, early access opens [date]'</li>
+        <li>Once a month at minimum — a studio update, a piece with a story, something personal and real</li>
+        <li>Never more than once a week — protect the intimacy of this channel</li>
+      </ul>
+      <p style="font-size:13px; color:var(--warm-gray); margin-top:16px; font-style:italic;">The goal is not volume. The goal is that when your name appears in their inbox, they open it — because every time you have shown up before, it was worth it.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 6 -->
+  <div class="step-block" data-step="6">
+    <div class="step-header">
+      <div class="step-num">06</div>
+      <div class="step-title-wrap">
+        <div class="step-label">Step 06</div>
+        <h3 class="step-title">Your First Email to the Waitlist</h3>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; margin-bottom:24px; color:var(--warm-gray)">The first email is the most important one you will send. It sets the tone for everything that follows — the warmth, the honesty, the level of personal connection your list can expect from you. Do not overthink it. Write it like a letter to someone who already cares about your work.</p>
+    <div class="substep-list">
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Subject line: make it personal and specific, not clickbait</div>
+        <div class="substep-note">Examples: 'you are in — here is what happens next' / 'welcome to the list (a note from the studio)' / 'glad you are here'</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Opening: thank them by name if possible, but immediately move past the thank you into something real</div>
+        <div class="substep-note">Do not start with 'Thank you for subscribing.' Start with who you are or what is currently happening in your studio.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Body: tell them what this list is for, in plain language</div>
+        <div class="substep-note">Example: 'This is where I let people know first when a new collection is coming. No newsletters, no noise. Just a message when something is ready — and I want you to have access before anyone else does.'</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Include one image of your current work — the piece you are most excited about right now</div>
+        <div class="substep-note">Link the image directly to your Squarespace page so they can go look at more work immediately.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Close with something personal — one sentence about what you are working on right now</div>
+        <div class="substep-note">Example: 'Right now I am in the middle of a new series about [theme]. I cannot wait to show you what is coming.'</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Sign off with your actual name — not your brand name</div>
+        <div class="substep-note">These are people who chose to be here. They deserve a person, not a brand.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 7 -->
+  <div class="step-block" data-step="7">
+    <div class="step-header">
+      <div class="step-num">07</div>
+      <div class="step-title-wrap">
+        <div class="step-label">Step 07</div>
+        <h3 class="step-title">Growing and Maintaining Your List</h3>
+      </div>
+    </div>
+    <p style="font-size:14px; line-height:1.8; margin-bottom:24px; color:var(--warm-gray)">Your list will not grow by itself. It grows as a direct result of your content. Every post you make is a potential entry point — someone discovers your work, feels something, follows you, and eventually makes the small leap to join your waitlist. That chain only works if all the links are strong.</p>
+    <div class="substep-list">
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Mention your waitlist in your content regularly — not every post, but consistently</div>
+        <div class="substep-note">A story every 1–2 weeks. A post caption that ends with 'link in bio to see the full piece and join the early access list.' A reel that closes with a gentle CTA.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Update your Beacons link text whenever something new is happening</div>
+        <div class="substep-note">Static bios get ignored. 'New collection dropping in April — join the waitlist' gets tapped.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Use ManyChat on Instagram to automate list-building via DMs</div>
+        <div class="substep-note">When someone comments a keyword (like 'WAITLIST' or 'EARLY ACCESS') on a post, ManyChat sends them an automatic DM with your Squarespace link. This is one of the most effective tools for driving signups.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">After every collection drop, send a post-drop email to your whole list — even the people who did not buy</div>
+        <div class="substep-note">Share what sold, what you learned, what is coming next. This keeps the people who missed this drop engaged and ready for the next one.</div>
+      </div>
+      <div class="substep" onclick="toggleSubstep(this)">
+        <div class="substep-action">Review your email open rates and click rates in Squarespace Analytics after every send</div>
+        <div class="substep-note">A healthy open rate for a small, personal list is 30–50%. If yours is lower, focus on subject lines and sending cadence.</div>
+      </div>
+    </div>
+    <div class="example-box">
+      <p><strong>What success looks like — realistic expectations:</strong><br><br>
+      Your first month: 10–30 subscribers. These are your most committed people. Treat them like gold.<br><br>
+      After 3 months of consistent content + regular mentions: 50–150 subscribers. You now have a room of people who have actively chosen to stay close to your work.<br><br>
+      After your first collection drop to the list: even a 10% conversion rate on a list of 100 people is 10 collectors — for a ceramicist making small-batch original work, that can be a sold-out collection.</p>
+    </div>
+    <div class="tips-box">
+      <h4>Remember</h4>
+      <ul>
+        <li>The list compounds — every person who joins stays, every email you send deepens the relationship</li>
+        <li>Every collection you drop rewards the people who waited — that is the whole system</li>
+        <li>The list grows when the content is working — content is always the priority</li>
+        <li>Come back to this guide when the 90-day roadmap is done — and not before</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <p>"The list compounds. Every person who joins stays.<br>Every collection you drop rewards the people who waited.<br>This is the system that makes your art sustainable — not just beautiful."</p>
+  <span>@serenacreando · serenacreando.com · by Daniela Romero</span>
+</div>
+
+<script>
+  const nav = document.getElementById('stepNav');
+  for (let i = 1; i <= 7; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    dot.title = `Step ${i}`;
+    dot.onclick = () => {
+      document.querySelector(`[data-step="${i}"]`).scrollIntoView({ behavior: 'smooth' });
+    };
+    nav.appendChild(dot);
+  }
+
+  function toggleSubstep(el) {
+    el.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.substep');
+    const done = document.querySelectorAll('.substep.done');
+    document.getElementById('progressFill').style.width = `${(done.length / all.length) * 100}%`;
+  }
+
+  const stepBlocks = document.querySelectorAll('.step-block');
+  const navDots = document.querySelectorAll('.nav-dot');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        const step = e.target.dataset.step;
+        navDots.forEach(d => d.classList.remove('active'));
+        if (step) navDots[parseInt(step) - 1]?.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.step-block, .divider').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
